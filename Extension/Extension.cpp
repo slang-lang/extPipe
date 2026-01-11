@@ -18,7 +18,7 @@ namespace Pipe {
 
 
 Extension::Extension()
-: Extensions::AExtension( "extPipe", "0.2.0" )
+: Extensions::AExtension( "extPipe", "0.2.1" )
 {
 	// initialize pipes
 	mPipes[ 0 ] = 0;
