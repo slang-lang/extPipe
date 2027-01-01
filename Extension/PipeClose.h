@@ -42,8 +42,14 @@ public:
 		if ( param_handle > 0 && param_handle < static_cast<int32_t>( mPipes.size() ) ) {
 			auto& p = mPipes[param_handle];
 
-			close( p );
-			p = 0;
+			if ( p == INVALID_PIPE ) {
+				// already closed
+				error = -1;
+			}
+			else {
+				close( p );
+				p = INVALID_PIPE;
+			}
 		}
 		else {
 			error = -1;

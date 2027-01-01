@@ -40,7 +40,7 @@ public:
 		auto param_message = (*it++).value().toStdString();
 
 		int error = 0;
-		if ( param_handle > 0 && param_handle < static_cast<int32_t>( mPipes.size() ) ) {
+		if ( param_handle > 0 && param_handle < static_cast<int32_t>( mPipes.size() ) && mPipes[param_handle] != INVALID_PIPE ) {
 			auto& p = mPipes[param_handle];
 
 			write( p, param_message.c_str(), param_message.size() );
