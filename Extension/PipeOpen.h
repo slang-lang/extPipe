@@ -46,15 +46,14 @@ public:
 		size_t pipe_handle = 0;
 
 		if ( param_mode == "r" || param_mode == "w" ) {
-			pipe_handle = mPipes.size();
-			auto& p = mPipes[pipe_handle];
-
 			if ( mknod( param_name.c_str(), S_IFIFO | 0666, 0 ) == 0 || errno == EEXIST ) {
-				p = open( param_name.c_str(), (param_mode == "r" ? O_RDONLY : O_WRONLY) | (param_block ? 0 : O_NDELAY) );
-			}
-			else {
-				// error while creating pipe
-				pipe_handle = 0;
+				auto p = open( param_name.c_str(), (param_mode == "r" ? O_RDONLY : O_WRONLY) | (param_block ? 0 : O_NDELAY) );
+
+				// only hand out a handle if the pipe has really been opened
+				if ( p != INVALID_PIPE ) {
+					pipe_handle = mPipes.size();
+					mPipes[pipe_handle] = p;
+				}
 			}
 		}
 

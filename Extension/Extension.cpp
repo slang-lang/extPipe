@@ -21,22 +21,30 @@ Extension::Extension()
 : Extensions::AExtension( "extPipe", "0.2.1" )
 {
 	// initialize pipes
-	mPipes[ 0 ] = 0;
+	mPipes[ 0 ] = INVALID_PIPE;
 }
 
 void Extension::initialize( Extensions::ExtensionNamespace* scope )
 {
 	//std::cout << "Extension::initialize()" << std::endl;
 
-	scope->defineExternal( "O_NDELAY", new Runtime::Int32Type( O_NDELAY ) );
-	scope->defineExternal( "O_RDONLY", new Runtime::Int32Type( O_RDONLY ) );
-	scope->defineExternal( "O_WRONLY", new Runtime::Int32Type( O_WRONLY ) );
+	defineConstant( scope, "O_NDELAY", new Runtime::Int32Type( O_NDELAY ) );
+	defineConstant( scope, "O_RDONLY", new Runtime::Int32Type( O_RDONLY ) );
+	defineConstant( scope, "O_WRONLY", new Runtime::Int32Type( O_WRONLY ) );
 
-	scope->defineExternal( "EFAULT", new Runtime::Int32Type( EFAULT ) );
-	scope->defineExternal( "EINVAL", new Runtime::Int32Type( EINVAL ) );
-	scope->defineExternal( "EMFILE", new Runtime::Int32Type( EMFILE ) );
-	scope->defineExternal( "ENFILE", new Runtime::Int32Type( ENFILE ) );
+	defineConstant( scope, "EFAULT", new Runtime::Int32Type( EFAULT ) );
+	defineConstant( scope, "EINVAL", new Runtime::Int32Type( EINVAL ) );
+	defineConstant( scope, "EMFILE", new Runtime::Int32Type( EMFILE ) );
+	defineConstant( scope, "ENFILE", new Runtime::Int32Type( ENFILE ) );
 	//scope->defineExternal( "ENOPKG", new Runtime::Int32Type( ENOPKG ) );
+}
+
+void Extension::defineConstant( Slang::Extensions::ExtensionNamespace* scope, const std::string& name, Slang::Symbol* symbol )
+{
+	// the scope does not take ownership of external symbols
+	mConstants.emplace_back( symbol );
+
+	scope->defineExternal( name, symbol );
 }
 
 void Extension::provideMethods( Extensions::ExtensionMethods& methods )

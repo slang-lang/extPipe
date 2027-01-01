@@ -4,6 +4,7 @@
 
 
 // Library includes
+#include <cstring>
 #include <fcntl.h>
 #include <limits.h>
 
@@ -46,9 +47,10 @@ public:
 
 			auto& p = mPipes[param_handle];
 			auto length = read( p, buffer, PIPE_BUF );
-			buffer[length] = '\0';
-
-			method_result = std::string( buffer );
+			if ( length > 0 ) {
+				// read does not terminate the buffer
+				method_result = std::string( buffer, strnlen( buffer, static_cast<size_t>( length ) ) );
+			}
 		}
 
 		*result = Runtime::StringType( method_result );

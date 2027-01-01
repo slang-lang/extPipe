@@ -17,6 +17,10 @@
 namespace Pipe {
 
 
+// 0 is a valid file descriptor (stdin), so it cannot be used to mark closed pipes
+static constexpr int INVALID_PIPE = -1;
+
+
 typedef std::map<int, /*file descriptor*/ int> Pipes;
 
 extern Pipes mPipes;
